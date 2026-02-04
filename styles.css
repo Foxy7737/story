@@ -1,0 +1,428 @@
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #0b0f1a;
+    color: #e2e2e2;
+}
+
+header {
+    background: linear-gradient(90deg, #ff0066, #ffcc00);
+    padding: 15px 20px;
+    text-align: center;
+    color: #000;
+    font-size: 24px;
+    font-weight: bold;
+    position: relative;
+}
+
+.sub {
+    display: block;
+    font-size: 13px;
+    margin-top: 4px;
+}
+
+.header-buttons {
+    position: absolute;
+    right: 15px;
+    top: 15px;
+}
+
+.navbar {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    background: #111;
+    padding: 10px;
+    flex-wrap: wrap;
+}
+
+.navbar a {
+    color: #ffcc00;
+    cursor: pointer;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.navbar a:hover {
+    color: #ff0066;
+}
+
+.hero {
+    text-align: center;
+    padding: 40px 20px;
+    background: #111827;
+}
+
+.section {
+    padding: 30px 20px;
+}
+
+h2 {
+    color: #ffcc00;
+    text-shadow: 0 0 10px #ff0066;
+    margin-bottom: 15px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+.producto {
+    background: #1a1f2e;
+    padding: 15px;
+    border-radius: 10px;
+    border-left: 5px solid #ff0066;
+    transition: 0.2s;
+    position: relative;
+    overflow: hidden;
+}
+
+.producto:hover {
+    transform: scale(1.03);
+    box-shadow: 0 0 20px #00ffff55;
+}
+
+.producto-img {
+    width: 100%;
+    border-radius: 8px;
+    margin-bottom: 10px;
+}
+
+.precio {
+    font-size: 18px;
+    color: #ffcc00;
+}
+
+.button {
+    background: #ff0066;
+    padding: 8px 14px;
+    border-radius: 8px;
+    display: inline-block;
+    margin-top: 10px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.button.small {
+    padding: 6px 10px;
+    font-size: 12px;
+}
+
+.button:hover {
+    background: #ffcc00;
+    color: #000;
+}
+
+.output-box {
+    background: #222;
+    padding: 15px;
+    border-radius: 8px;
+    min-height: 40px;
+}
+
+.total-box {
+    margin-top: 10px;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.cupon-box {
+    margin-top: 10px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+}
+
+.cupon-box input {
+    padding: 8px;
+    border-radius: 6px;
+    border: 1px solid #444;
+    background: #111;
+    color: #e2e2e2;
+    flex: 1;
+    min-width: 160px;
+}
+
+.cupon-mensaje {
+    margin-top: 5px;
+    font-size: 13px;
+}
+
+/* CHECKOUT */
+.checkout-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 9998;
+}
+
+.checkout-box {
+    background: #111827;
+    padding: 25px;
+    border-radius: 10px;
+    width: 90%;
+    max-width: 400px;
+    text-align: center;
+    border: 2px solid #ff0066;
+}
+
+.checkout-buttons {
+    margin-top: 15px;
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+.cancelar {
+    background: #444;
+}
+
+/* NPC */
+.npc-box {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: #111827;
+    border: 2px solid #ff0066;
+    padding: 10px;
+    width: 230px;
+    border-radius: 10px;
+    display: flex;
+    gap: 8px;
+    z-index: 9999;
+    font-size: 13px;
+}
+
+.npc-img {
+    width: 55px;
+    height: 55px;
+    border-radius: 8px;
+}
+
+/* PORTAL MODE */
+.portal-mode {
+    background: #001a00 !important;
+    color: #00ff88 !important;
+}
+
+.portal-mode header {
+    background: linear-gradient(90deg, #00ff88, #00ffaa) !important;
+}
+
+.portal-mode .producto {
+    border-left-color: #00ff88 !important;
+}
+
+.portal-mode .button {
+    background: #00ff88 !important;
+    color: #003300 !important;
+}
+
+/* GLITCH */
+@keyframes glitch {
+    0% {
+        transform: translate(0);
+    }
+
+    20% {
+        transform: translate(-4px, 3px);
+    }
+
+    40% {
+        transform: translate(4px, -3px);
+    }
+
+    60% {
+        transform: translate(-3px, -4px);
+    }
+
+    80% {
+        transform: translate(3px, 4px);
+    }
+
+    100% {
+        transform: translate(0);
+    }
+}
+
+.glitch {
+    animation: glitch 0.25s linear;
+}
+
+/* MINIJUEGO */
+.minijuego-area {
+    margin-top: 15px;
+    background: #111;
+    border-radius: 8px;
+    height: 200px;
+    position: relative;
+    overflow: hidden;
+}
+
+.meeseeks {
+    position: absolute;
+    background: #00aaff;
+    color: #000;
+    padding: 6px 10px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+.mini-info {
+    margin-top: 10px;
+    font-size: 14px;
+}
+
+/* LABORATORIO */
+.lab-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.lab-controls select {
+    padding: 8px;
+    border-radius: 6px;
+    border: 1px solid #444;
+    background: #111;
+    color: #e2e2e2;
+}
+
+/* LOGROS / MISIONES */
+#logros ul,
+#misiones ul {
+    padding-left: 18px;
+}
+
+.logro-bloqueado {
+    opacity: 0.4;
+}
+
+/* CARRITO TREN */
+#cartTrain {
+    position: fixed;
+    top: 5px;
+    left: -80px;
+    font-size: 26px;
+    z-index: 9997;
+    pointer-events: none;
+}
+
+.run-train {
+    animation: trainRun 1.2s linear;
+}
+
+@keyframes trainRun {
+    0% {
+        left: -80px;
+    }
+
+    100% {
+        left: 110%;
+    }
+}
+
+/* MAPA MULTIVERSO */
+.multiverso-mapa {
+    position: relative;
+    height: 260px;
+    background: radial-gradient(circle at center, #1a1f2e 0, #050814 70%);
+    border-radius: 12px;
+    overflow: hidden;
+    border: 2px solid #00ffff55;
+}
+
+.planeta {
+    position: absolute;
+    padding: 6px 10px;
+    border-radius: 20px;
+    background: #111827;
+    border: 1px solid #00ffffaa;
+    cursor: pointer;
+    font-size: 13px;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.planeta:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 12px #00ffffaa;
+}
+
+.portal-secreto {
+    position: absolute;
+    bottom: 10%;
+    left: 45%;
+    font-size: 22px;
+    cursor: pointer;
+    opacity: 0.4;
+    transition: opacity 0.3s, transform 0.3s;
+}
+
+.portal-secreto.activo {
+    opacity: 1;
+    transform: scale(1.2) rotate(10deg);
+}
+
+/* HISTORIA */
+.historia-box {
+    background: #111827;
+    border-radius: 10px;
+    padding: 15px;
+    border: 2px solid #ff0066;
+    min-height: 80px;
+    font-size: 14px;
+}
+
+/* INVENTARIO */
+.inventario-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 15px;
+}
+
+.inventario-item {
+    background: #1a1f2e;
+    border-radius: 10px;
+    padding: 10px;
+    border: 1px solid #444;
+    font-size: 13px;
+}
+
+.inventario-item h4 {
+    margin: 0 0 6px 0;
+    font-size: 14px;
+    color: #ffcc00;
+}
+
+.inventario-item .inv-actions {
+    margin-top: 8px;
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+/* RESPONSIVE */
+@media (max-width: 600px) {
+    header {
+        font-size: 20px;
+        padding: 12px;
+    }
+
+    .npc-box {
+        width: 200px;
+        right: 10px;
+        bottom: 10px;
+    }
+}

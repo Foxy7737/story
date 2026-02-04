@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Story Train</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <header>
+        STORY TRAIN SHOP
+        <span class="sub">La tienda donde nada es canon</span>
+        <div class="header-buttons">
+            <div class="button small" onclick="togglePortalMode()">Portal Mode</div>
+        </div>
+    </header>
+
+    <div id="cartTrain">🚂</div>
+
+    <nav class="navbar">
+        <a onclick="filtrarCategoria('todos')">Todos</a>
+        <a onclick="filtrarCategoria('trenes')">Trenes</a>
+        <a onclick="filtrarCategoria('figuras')">Figuras</a>
+        <a onclick="filtrarCategoria('ropa')">Ropa</a>
+        <a onclick="filtrarCategoria('accesorios')">Accesorios</a>
+    </nav>
+
+    <section class="hero">
+        <h1>Bienvenido a la tienda oficial del Story Train</h1>
+        <p>Compra productos que probablemente no existen, pero igual te intentamos vender.</p>
+    </section>
+
+    <section class="section">
+        <h2>Relato del Story Train</h2>
+        <div id="narrador" class="output-box">
+            El Story Train observa en silencio… por ahora.
+        </div>
+    </section>
+
+    <section id="productos" class="section">
+        <h2>Productos destacados</h2>
+
+        <div class="grid">
+
+            <div class="producto" data-categoria="trenes">
+                <img src="Imagenes/story-train.png" class="producto-img" alt="Story Train">
+                <h3>Story Train</h3>
+                <p class="precio">129,99 €</p>
+                <div class="button" onclick="agregarCarrito('Story Train',129.99)">Añadir</div>
+            </div>
+
+            <div class="producto" data-categoria="figuras">
+                <img src="Imagenes/story-man2.png" class="producto-img" alt="Story Lord">
+                <h3>Story Lord</h3>
+                <p class="precio">39,99 €</p>
+                <div class="button" onclick="agregarCarrito('Story Lord',39.99)">Añadir</div>
+            </div>
+
+            <div class="producto" data-categoria="ropa">
+                <img src="Imagenes/camiseta.jpg" class="producto-img" alt="Camiseta No Canon">
+                <h3>Camiseta No Canon</h3>
+                <p class="precio">19,99 €</p>
+                <div class="button" onclick="agregarCarrito('Camiseta No Canon',19.99)">Añadir</div>
+            </div>
+
+            <div class="producto" data-categoria="accesorios">
+                <img src="img/taza-tren.png" class="producto-img" alt="Taza Story Train">
+                <h3>Taza Story Train</h3>
+                <p class="precio">12,99 €</p>
+                <div class="button" onclick="agregarCarrito('Taza Story Train',12.99)">Añadir</div>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="section">
+        <h2>Mapa del multiverso</h2>
+        <p>Haz clic en un planeta para viajar a su categoría.</p>
+        <div id="multiversoMapa" class="multiverso-mapa">
+            <div class="planeta" data-cat="trenes" style="top: 20%; left: 15%;">🚂 Trenes</div>
+            <div class="planeta" data-cat="figuras" style="top: 40%; left: 65%;">🧍 Figuras</div>
+            <div class="planeta" data-cat="ropa" style="top: 70%; left: 30%;">👕 Ropa</div>
+            <div class="planeta" data-cat="accesorios" style="top: 60%; left: 80%;">☕ Accesorios</div>
+            <div class="portal-secreto" id="portalSecreto">🌀</div>
+        </div>
+        <div id="multiversoMensaje" class="mini-info"></div>
+    </section>
+
+    <section class="section">
+        <h2>Carrito</h2>
+        <div id="carrito" class="output-box"></div>
+
+        <div class="cupon-box">
+            <input id="cuponInput" placeholder="Cupón interdimensional (C137, RICKMODE, PORTAL50, JERRYFAIL, MULTI100)">
+            <div class="button" onclick="aplicarCupon()">Aplicar cupón</div>
+        </div>
+        <div id="cuponMensaje" class="cupon-mensaje"></div>
+
+        <div id="total" class="total-box">Total: 0,00 €</div>
+        <div class="button" onclick="abrirCheckout()">Ir al Checkout Multiverso</div>
+    </section>
+
+    <section class="section">
+        <h2>Minijuego: Caza Meeseeks</h2>
+        <p>Haz clic en los Meeseeks antes de que desaparezcan. Si llegas a 10, ganas gloria interdimensional.</p>
+        <div class="button" onclick="iniciarMinijuego()">Empezar juego</div>
+        <div id="minijuegoInfo" class="mini-info">
+            Puntuación: <span id="score">0</span> | Tiempo: <span id="time">0</span>s
+        </div>
+        <div id="minijuegoArea" class="minijuego-area"></div>
+    </section>
+
+    <section class="section">
+        <h2>Laboratorio de Rick</h2>
+        <p>Elige un producto del carrito y deja que Rick lo “mejore”. No hay garantías.</p>
+        <div class="lab-controls">
+            <select id="labSelect">
+                <option value="">Selecciona un producto</option>
+            </select>
+            <div class="button" onclick="mejorarProducto()">Mejorar producto</div>
+        </div>
+        <div id="labResultado" class="output-box"></div>
+    </section>
+
+    <section class="section">
+        <h2>Logros interdimensionales</h2>
+        <div id="logros" class="output-box"></div>
+    </section>
+
+    <section class="section">
+        <h2>Misiones interdimensionales</h2>
+        <div id="misiones" class="output-box"></div>
+    </section>
+
+    <section class="section">
+        <h2>Historia principal</h2>
+        <div id="historiaBox" class="historia-box"></div>
+    </section>
+
+    <section class="section">
+        <h2>Inventario interdimensional</h2>
+        <div id="inventario" class="inventario-grid"></div>
+    </section>
+
+    <div id="checkout" class="checkout-overlay">
+        <div class="checkout-box">
+            <h2>Checkout Multiverso</h2>
+            <div id="paso"></div>
+            <div class="checkout-buttons">
+                <div class="button" onclick="siguientePaso()">Siguiente</div>
+                <div class="button cancelar" onclick="cerrarCheckout()">Cancelar</div>
+            </div>
+        </div>
+    </div>
+
+    <div id="npc" class="npc-box">
+        <img src="Imagenes/story-man.png" class="npc-img" alt="Story Lord NPC">
+        <p id="npcText">Estoy observando tus decisiones… y no estoy impresionado.</p>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
